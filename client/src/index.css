@@ -1,0 +1,137 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Transitions */
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.3s ease;
+    --transition-slow: 0.5s ease;
+
+    /* Z-index layers */
+    --z-navbar: 1000;
+    --z-modal: 2000;
+    --z-tooltip: 3000;
+  }
+
+  html {
+    @apply scroll-smooth overflow-x-hidden;
+  }
+
+  body {
+    @apply bg-primary-bg text-white overflow-x-hidden;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+      'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.6;
+  }
+
+  /* Scrollbar Styling */
+  ::-webkit-scrollbar {
+    @apply w-2.5;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-secondary-bg;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-primary rounded;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-secondary;
+  }
+
+  /* Typography */
+  h1, h2, h3, h4, h5, h6 {
+	    @apply font-semibold leading-tight mb-3;
+  }
+
+  h1 {
+	    @apply text-2xl md:text-3xl lg:text-4xl;
+  }
+
+  h2 {
+	    @apply text-xl md:text-2xl lg:text-3xl;
+  }
+
+  h3 {
+	    @apply text-lg md:text-xl lg:text-2xl;
+  }
+
+  p {
+	    @apply mb-3 text-sm md:text-base text-gray-400;
+  }
+
+  a {
+	    @apply text-gray-200 no-underline transition-colors duration-200;
+  }
+
+  a:hover {
+	    @apply text-white;
+  }
+}
+
+@layer components {
+  .gradient-text {
+	    @apply text-white tracking-tight;
+  }
+
+  .glass-effect {
+    @apply bg-neutral/70 backdrop-blur-lg border border-white/10;
+  }
+
+  .container {
+	    @apply max-w-5xl mx-auto px-6;
+  }
+
+  .section {
+	    @apply py-16 relative;
+  }
+
+  /* App Component Styles */
+  .app {
+    @apply min-h-screen bg-primary-bg relative overflow-x-hidden;
+  }
+
+  /* Background Effects */
+  .app::before {
+    content: '';
+    @apply fixed inset-0 w-full h-full pointer-events-none z-0;
+	    background: transparent;
+  }
+
+  main {
+    @apply relative z-10;
+  }
+
+  /* Smooth scroll snap for sections */
+  @media (min-width: 1024px) {
+    main {
+      scroll-snap-type: y proximity;
+    }
+
+    .section {
+      scroll-snap-align: start;
+    }
+  }
+}
+
+@layer utilities {
+  /* Loading Screen */
+  .loading-screen {
+    @apply fixed inset-0 w-full h-screen bg-primary-bg flex flex-col justify-center items-center z-[9999];
+  }
+
+  .loading-spinner {
+    @apply w-16 h-16 border-4 border-tertiary-bg border-t-primary rounded-full animate-spin;
+  }
+
+  .loading-text {
+    @apply mt-8 text-gray-400 text-lg;
+  }
+}
